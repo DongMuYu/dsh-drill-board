@@ -1,0 +1,10 @@
+{
+  "name": "drill-board-detached-window",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Frameless transparent host window for a detached drill-board panel.",
+  "main": "main.js",
+  "dependencies": {
+    "electron": "45.8.2"
+  }
+}

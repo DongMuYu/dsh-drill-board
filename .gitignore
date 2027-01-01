@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env*
+.npmrc
+*.log
+*.tgz
+*.zip
+*.bak
+*.sqlite*
+.DS_Store
+plugin-data/
+.dsh/
+.vscode/
+.idea/
+__pycache__/

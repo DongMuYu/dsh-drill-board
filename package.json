@@ -1,0 +1,70 @@
+{
+  "name": "dsh-drill-board",
+  "version": "0.4.2",
+  "description": "Inline follow-up questions and interactive concept maps for DeepSeek Harness.",
+  "homepage": "https://github.com/DongMuYu/dsh-drill-board#readme",
+  "bugs": {
+    "url": "https://github.com/DongMuYu/dsh-drill-board/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DongMuYu/dsh-drill-board.git"
+  },
+  "author": "DongMuYu",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./dist/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "dist/client.js",
+    "src/**/*.js",
+    "helper/main.js",
+    "helper/docking.js",
+    "helper/preload.js",
+    "helper/package.json",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "dist/vendor/*.js",
+    "licenses/",
+    "THIRD_PARTY_NOTICES.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "helper/package-lock.json",
+    "docs/"
+  ],
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "check": "node scripts/check.mjs",
+    "pretest": "npm run build",
+    "test": "node --test test/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-chat"
+      ]
+    }
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "temml": "0.14.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}
